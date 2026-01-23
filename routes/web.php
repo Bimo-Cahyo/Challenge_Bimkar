@@ -14,8 +14,15 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\TiketController;
 use App\Http\Controllers\Admin\HistoriesController;
+use App\Http\Controllers\Admin\TipeTiketController;
+use App\Http\Controllers\Admin\TipePembayaranController;
+
 Route::middleware('auth')->group(function () {
-        Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('admin')
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
         // Category Management
@@ -24,9 +31,17 @@ Route::middleware('auth')->group(function () {
         // Event Management
         Route::resource('events', AdminEventController::class);
 
-        // Tiket Management 
-        Route::resource('tickets', TiketController::class);
+        // Ticket Type Management
+        Route::resource('tipe-tikets', TipeTiketController::class);
         
+        //Tipe Pembayaran
+        Route::resource('tipe-pembayaran', TipePembayaranController::class)
+        ->except(['create', 'edit', 'show']);
+
+
+        // Ticket Management
+        Route::resource('tickets', TiketController::class);
+
         // Histories
         Route::get('/histories', [HistoriesController::class, 'index'])->name('histories.index');
         Route::get('/histories/{id}', [HistoriesController::class, 'show'])->name('histories.show');

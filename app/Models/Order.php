@@ -41,4 +41,9 @@ class Order extends Model
     {
         return $this->hasMany(DetailOrder::class);
     }
+    public function tipePembayaran()
+    {
+        return $this->belongsTo(TipePembayaran::class);
+    }
+
 }

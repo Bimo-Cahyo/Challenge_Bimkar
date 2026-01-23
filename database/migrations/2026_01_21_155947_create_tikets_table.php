@@ -9,13 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tikets', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('event_id')->constrained()->onDelete('cascade');
-            $table->enum("tipe", ["reguler", "premium"]);
-            $table->decimal("harga", 10, 2);
-            $table->integer("stok");
-            $table->timestamps();
-        });
+    $table->id();
+    $table->foreignId('event_id')->constrained()->onDelete('cascade');
+    $table->foreignId('tipe_tiket_id')->constrained('tipe_tikets')->onDelete('cascade');
+    $table->decimal("harga", 10, 2);
+    $table->integer("stok");
+    $table->timestamps();
+});
+
     }
 
     public function down(): void

@@ -29,6 +29,23 @@
                 </a>
             </li>
 
+            <!-- Tipe Tiket item -->
+            <li class="{{ request()->routeIs('admin.tipe-tikets.*') ? 'bg-gray-200 rounded-lg' : '' }}">
+                <a href="{{ route('admin.tipe-tikets.index') }}"
+                class="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                data-tip="Tipe Tiket">
+
+                    <!-- Icon Ticket -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M4 5h16a2 2 0 0 1 2 2v3a3 3 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-4V7a2 2 0 0 1 2-2" />
+                    </svg>
+
+                    <span class="is-drawer-close:hidden">Manajemen Tipe Tiket</span>
+                </a>
+            </li>
+
+            
             <!-- Event item -->
             <li class="{{ request()->routeIs('admin.events.*') ? 'bg-gray-200 rounded-lg' : '' }}">
                 <a href="{{ route('admin.events.index') }}" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Event">
@@ -37,6 +54,20 @@
                         <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2" />
                     </svg>
                     <span class="is-drawer-close:hidden">Manajemen Event</span>
+                </a>
+            </li>
+
+            <li class="{{ request()->routeIs('admin.tipe-pembayaran.*') ? 'bg-gray-200 rounded-lg' : '' }}">
+                <a href="{{ route('admin.tipe-pembayaran.index') }}"
+                class="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                data-tip="Tipe Pembayaran">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M3 6h18v12H3zm2 2v8h14V8z"/>
+                    </svg>
+
+                    <span class="is-drawer-close:hidden">Manajemen Tipe Pembayaran</span>
                 </a>
             </li>
 

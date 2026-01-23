@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Event;
 use App\Models\Kategori;
+use App\Models\TipeTiket;
 
 class EventController extends Controller
 {
@@ -58,15 +59,19 @@ class EventController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-         $event = Event::findOrFail($id);
-        $categories = Kategori::all();
-        $tickets = $event->tikets;
+    public function show($id)
+{
+     $event = Event::with('tikets.tipeTiket')->findOrFail($id);
+    $categories = Kategori::all();
+    $tipeTikets = TipeTiket::all();
 
-        return view('admin.event.show', compact('event', 'categories', 'tickets'));
-    }
-    
+    return view('admin.event.show', [
+        'event' => $event,
+        'tickets' => $event->tikets,
+        'tipeTikets' => $tipeTikets,
+        'categories' => $categories,
+    ]);
+}
 
     /**
      * Show the form for editing the specified resource.
